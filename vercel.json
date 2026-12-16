@@ -1,11 +1,12 @@
-﻿{
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://digital-life-planner-api.onrender.com/api/$1"
+      "source": "/api/:path*",
+      "destination": "https://digital-life-planner-api.onrender.com/api/:path*"
     },
     {
-      "source": "/(.*)",
+      "source": "/:path*",
       "destination": "/index.html"
     }
   ]
