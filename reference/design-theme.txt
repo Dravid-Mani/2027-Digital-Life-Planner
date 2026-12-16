@@ -1,0 +1,24 @@
+planner with a more distinctive Aurora Luxe + Vibrant Pastel design direction.
+New visual identity
+- Electric Violet
+   Primary accent for actions and navigation.
+- Sky Blue
+   Calendar and productivity.
+- Mint Green
+   Habits and wellness.
+- Sunshine
+   Daily priorities.
+- Coral Pink
+   Goals and achievements.
+- Cloud White
+   Main background.
+What makes this design different?
+1. Aurora-inspired gradients and soft colour transitions.
+2. Floating translucent cards with subtle depth.
+3. Strong contrast without dark, heavy backgrounds.
+4. Colour-coded modules with consistent visual language.
+5. Premium typography combining editorial and modern styles.
+6. Consistent experience across desktop, iPhone and Android.
+My recommendation: Make this the product's signature design system, rather than another conventional calendar or task-management dashboard.
+
+The next design stage should include individual screens for Yearly, Monthly, Weekly, Daily, Goals, Finance, Habits, Notes and Analytics, maintaining this visual identity.

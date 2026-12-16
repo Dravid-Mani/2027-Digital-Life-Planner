@@ -1,0 +1,708 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 Digital Life Planner — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#FAF8F3',
+        'soft-paper': '#FFFDF9',
+        'light-beige': '#F1EDE5',
+        'dusty-pink': '#E9C9C9',
+        'sage-green': '#C9D8C6',
+        'lavender': '#D9D1E8',
+        'soft-peach': '#F2D8C5',
+        'muted-blue': '#CEDDEA',
+        'pale-yellow': '#F2E8B8',
+        'primary': '#714343',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F2DEDD',
+        'on-primary-container': '#3B1E1E',
+        'secondary': '#4E644B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0EACA',
+        'on-secondary-container': '#263624',
+        'tertiary': '#55496C',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EEE1FF',
+        'on-tertiary-container': '#2D243E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8F3',
+        'on-background': '#1F1B15',
+        'surface': '#FAF8F3',
+        'surface-container-lowest': '#FFFDF9',
+        'surface-container-low': '#FAF8F3',
+        'surface-container': '#F1EDE5',
+        'surface-container-high': '#E8E2D7',
+        'on-surface': '#1F1B15',
+        'on-surface-variant': '#514343',
+        'outline': '#837373',
+        'outline-variant': '#DFD7CC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'handwriting': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'handwriting-lg': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'handwriting-md': ['19px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;family=Raleway:wght@400;500;600;700&amp;family=Caveat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-warm-ivory text-on-surface font-body antialiased selection:bg-dusty-pink/60">
+
+  <!-- App Shell -->
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop & iPad Landscape Left Sidebar -->
+    <aside id="planner-sidebar" class="hidden lg:flex flex-col w-[236px] shrink-0 bg-soft-paper border-r border-outline-variant min-h-[1024px] justify-between py-xl px-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between px-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-8 h-8 rounded-sm bg-dusty-pink flex items-center justify-center border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">menu_book</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">2027 Planner</span>
+              <span data-design-text-token="handwriting-md" class="font-handwriting text-handwriting-md text-primary leading-none">Life Edition</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary 12-Module Navigation -->
+        <nav aria-label="Main planner navigation" class="flex flex-col gap-xs">
+          <a href="#home" aria-current="page" class="flex items-center gap-md px-md min-h-[44px] rounded-md bg-light-beige text-on-surface border border-outline-variant transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Home</span>
+          </a>
+          <a href="#yearly" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-dusty-pink shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Yearly Planner</span>
+          </a>
+          <a href="#monthly" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-sage-green shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Monthly Planner</span>
+          </a>
+          <a href="#weekly" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-muted-blue shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">date_range</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Weekly Planner</span>
+          </a>
+          <a href="#daily" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-soft-peach shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">wb_sunny</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Daily Planner</span>
+          </a>
+          <a href="#todo" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-pale-yellow shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checklist</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">To-Do List</span>
+          </a>
+          <a href="#goals" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-lavender shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">track_changes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Goals</span>
+          </a>
+          <a href="#habits" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-sage-green shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Habits</span>
+          </a>
+          <a href="#finance" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-dusty-pink shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Financial Planner</span>
+          </a>
+          <a href="#notes" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-soft-peach shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Notes &amp; Journal</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-muted-blue shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Analytics</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md min-h-[44px] rounded-md text-on-surface-variant hover:bg-light-beige/70 hover:text-on-surface transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-outline-variant shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Quick Add -->
+      <div class="pt-lg border-t border-outline-variant">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openQuickAdd()" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary hover:opacity-90 active:scale-[0.98] transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Quick Add</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area + Right Pastel Index Tabs -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="bg-soft-paper/90 border-b border-outline-variant px-lg lg:px-2xl py-md flex flex-wrap items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-md">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-wider">2027 Digital Life Planner</span>
+              <span class="text-outline-variant" aria-hidden="true">•</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Monday, 14 Dec 2026</span>
+            </div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Good morning, Claire</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault()" class="hidden sm:flex items-center bg-warm-ivory border border-outline-variant rounded-full px-lg min-h-[44px] w-64 focus-within:border-primary transition-colors duration-state-change">
+            <input id="header-search-input" type="search" aria-label="Search planner" placeholder="Search tasks, notes, events..." class="w-full bg-transparent border-none p-0 pr-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="text-on-surface-variant hover:text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-warm-ivory text-on-surface-variant border border-outline-variant hover:bg-light-beige hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+          </button>
+
+          <a href="#settings" aria-label="Claire&#39;s Profile" class="flex items-center gap-sm rounded-full p-xs pr-md bg-warm-ivory border border-outline-variant hover:bg-light-beige transition-colors duration-state-change min-h-[44px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG31AIRVgIJNp7t039l1hQNTSFJVs3rNYQoKivxYr17nc1ccuswsApXUPSbr59LZ7Fn_LDoLaQRVeG-MqgajFcCgRv0hFhGjOrlPOC3v-4NEXB8N5LXsQ14Aj6d2xHJPqLpz7KNzJn4XD66PElXoDT1TnQ9Cf108-5raUjaD8QFYswxw_fmuq-j0-o_x13UXVFGge8KkAO0KxMtxR4jwPSp0EUcmXyGz1zz-ad8lRhCRU_f3q5" alt="Claire Bennett" class="w-8 h-8 rounded-full object-cover">
+            <span data-design-text-token="label-lg" class="hidden md:inline font-label text-label-lg text-on-surface">Claire</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Planner Canvas + Right Month Tabs -->
+      <div class="flex-1 flex">
+        <main class="flex-1 px-lg lg:px-2xl py-xl pb-3xl max-w-[1200px] mx-auto w-full flex flex-col gap-xl">
+
+          <!-- Hero Spread: 2027 Cover + Lifestyle Photo + Mini Month Overview -->
+          <section aria-label="2027 Planner Cover" class="bg-soft-paper border border-outline-variant rounded-xl p-xl shadow-[0_2px_10px_rgba(31,27,21,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+            <!-- Left: 2027 Typography & Tagline -->
+            <div class="lg:col-span-4 flex flex-col justify-between gap-lg">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-primary bg-primary-container px-md py-xs rounded-full inline-block mb-md">Your Intentional Year</span>
+                <!-- COMPONENT: typography-display -->
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface tabular-nums">2027</h1>
+                <!-- COMPONENT: typography-handwriting -->
+                <p data-component-id="typography-handwriting" data-component-type="typography" data-component-variant="handwriting" data-design-text-token="handwriting-lg" class="font-handwriting text-handwriting-lg text-primary mt-xs">Plan it. Live it. Achieve it.</p>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+                Small steps every morning create calm momentum across the entire year. Review your top three priorities before opening messages.
+              </p>
+            </div>
+
+            <!-- Center: Lifestyle Photo -->
+            <div class="lg:col-span-5 relative rounded-lg overflow-hidden border border-outline-variant min-h-[220px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDFasMa3oFR2FSMG-hwLvkY9eIm6FZkZw0E-UfTQDnV8sghiauGG6RGLMATuFoF_vA1x2G8rZe-UdZVUmiH6M5MZmqHVZOp7mOm4HlBSDiM6mFCfkYpfTMnGAqlK87cYcTgTwuLCtkvbAInl6OArPEUxAD5E6dT40VqC6faECDegUqy6eohP8ClN2vdq1MijXwd8bYRvUNTkckKj91GPmMN7hmZ7LWftvFRYmoDIkNICZtXaDjqLxMz0lXooU" alt="Sunlit Mediterranean coastal terrace overlooking calm sea" class="w-full h-full object-cover min-h-[220px]">
+              <div class="absolute bottom-md right-md bg-soft-paper/95 border border-outline-variant rounded-md px-md py-xs shadow-sm">
+                <span data-design-text-token="handwriting-md" class="font-handwriting text-handwriting-md text-on-surface">Progress over perfection</span>
+              </div>
+            </div>
+
+            <!-- Right: Current Month Mini-Calendar -->
+            <div class="lg:col-span-3 bg-warm-ivory border border-outline-variant rounded-lg p-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-sm">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">December 2026</span>
+                <a href="#monthly" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Full Month</a>
+              </div>
+              <div class="grid grid-cols-7 gap-xs text-center tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">S</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">M</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">T</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">W</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">T</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">F</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">S</span>
+
+                <span class="text-body-sm text-on-surface-variant py-xs">29</span>
+                <span class="text-body-sm text-on-surface-variant py-xs">30</span>
+                <span class="text-body-sm text-on-surface py-xs">1</span>
+                <span class="text-body-sm text-on-surface py-xs">2</span>
+                <span class="text-body-sm text-on-surface py-xs">3</span>
+                <span class="text-body-sm text-on-surface py-xs">4</span>
+                <span class="text-body-sm text-on-surface py-xs">5</span>
+
+                <span class="text-body-sm text-on-surface py-xs">6</span>
+                <span class="text-body-sm text-on-surface py-xs">7</span>
+                <span class="text-body-sm text-on-surface py-xs">8</span>
+                <span class="text-body-sm text-on-surface py-xs">9</span>
+                <span class="text-body-sm text-on-surface py-xs">10</span>
+                <span class="text-body-sm text-on-surface py-xs">11</span>
+                <span class="text-body-sm text-on-surface py-xs">12</span>
+
+                <span class="text-body-sm text-on-surface py-xs">13</span>
+                <span class="text-body-sm bg-primary text-on-primary rounded-full py-xs font-semibold">14</span>
+                <span class="text-body-sm text-on-surface py-xs">15</span>
+                <span class="text-body-sm text-on-surface py-xs">16</span>
+                <span class="text-body-sm text-on-surface py-xs">17</span>
+                <span class="text-body-sm text-on-surface py-xs">18</span>
+                <span class="text-body-sm text-on-surface py-xs">19</span>
+
+                <span class="text-body-sm text-on-surface py-xs">20</span>
+                <span class="text-body-sm text-on-surface py-xs">21</span>
+                <span class="text-body-sm text-on-surface py-xs">22</span>
+                <span class="text-body-sm text-on-surface py-xs">23</span>
+                <span class="text-body-sm text-on-surface py-xs">24</span>
+                <span class="text-body-sm text-on-surface py-xs">25</span>
+                <span class="text-body-sm text-on-surface py-xs">26</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pastel Navigation Tiles (9 Quick-Jump Modules) -->
+          <section aria-label="Planner Sections">
+            <div class="flex items-center justify-between mb-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Planner Index</h2>
+              <span data-design-text-token="handwriting-md" class="font-handwriting text-handwriting-md text-on-surface-variant">Tap a section to open</span>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-md">
+              <!-- COMPONENT: card-interactive -->
+              <a href="#monthly" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-dusty-pink/65 hover:bg-dusty-pink border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Calendar</span>
+              </a>
+              <a href="#weekly" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-muted-blue/65 hover:bg-muted-blue border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">date_range</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Weekly</span>
+              </a>
+              <a href="#daily" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-soft-peach/65 hover:bg-soft-peach border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">wb_sunny</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Daily</span>
+              </a>
+              <a href="#todo" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pale-yellow/70 hover:bg-pale-yellow border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">checklist</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">To-Do</span>
+              </a>
+              <a href="#goals" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-lavender/65 hover:bg-lavender border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">track_changes</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Goals</span>
+              </a>
+              <a href="#finance" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-sage-green/65 hover:bg-sage-green border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">account_balance_wallet</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Finance</span>
+              </a>
+              <a href="#habits" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-dusty-pink/50 hover:bg-dusty-pink border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">spa</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Habits</span>
+              </a>
+              <a href="#notes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-soft-peach/50 hover:bg-soft-peach border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Notes</span>
+              </a>
+              <a href="#journal" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-lavender/50 hover:bg-lavender border border-outline-variant/70 rounded-md p-md flex flex-col items-center justify-center gap-xs min-h-[88px] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">auto_stories</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase tracking-wide">Journal</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- 6 Dashboard Widgets Grid -->
+          <section aria-label="Today&#39;s Planner Overview" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl items-stretch">
+
+            <!-- Widget 1: Today's Priorities -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-soft-paper border border-outline-variant rounded-lg p-xl shadow-[0_2px_10px_rgba(31,27,21,0.04)] flex flex-col justify-between gap-md h-full">
+              <div>
+                <header class="flex items-center justify-between border-b border-outline-variant pb-sm mb-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-dusty-pink" aria-hidden="true"></span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today&#39;s Priorities</h3>
+                  </div>
+                  <span id="priority-counter" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">1 / 4 done</span>
+                </header>
+                <!-- COMPONENT: checkbox-group -->
+                <fieldset data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" id="priorities-list" class="flex flex-col gap-xs">
+                  <legend class="sr-only">Today&#39;s Priorities</legend>
+                  <label class="flex items-center gap-md min-h-[44px] px-sm rounded-sm hover:bg-light-beige/60 cursor-pointer transition-colors duration-state-change">
+                    <input type="checkbox" checked onchange="togglePriority(this)" class="w-5 h-5 rounded-xs border-outline text-primary focus:ring-primary/40 bg-soft-paper">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Morning walk &amp; hydration</span>
+                  </label>
+                  <label class="flex items-center gap-md min-h-[44px] px-sm rounded-sm hover:bg-light-beige/60 cursor-pointer transition-colors duration-state-change">
+                    <input type="checkbox" onchange="togglePriority(this)" class="w-5 h-5 rounded-xs border-outline text-primary focus:ring-primary/40 bg-soft-paper">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Finalize 2027 Q1 reading list</span>
+                  </label>
+                  <label class="flex items-center gap-md min-h-[44px] px-sm rounded-sm hover:bg-light-beige/60 cursor-pointer transition-colors duration-state-change">
+                    <input type="checkbox" onchange="togglePriority(this)" class="w-5 h-5 rounded-xs border-outline text-primary focus:ring-primary/40 bg-soft-paper">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Review December budget</span>
+                  </label>
+                  <label class="flex items-center gap-md min-h-[44px] px-sm rounded-sm hover:bg-light-beige/60 cursor-pointer transition-colors duration-state-change">
+                    <input type="checkbox" onchange="togglePriority(this)" class="w-5 h-5 rounded-xs border-outline text-primary focus:ring-primary/40 bg-soft-paper">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Call Mom about holiday travel</span>
+                  </label>
+                </fieldset>
+              </div>
+            </article>
+
+            <!-- Widget 2: Upcoming Appointments -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-soft-paper border border-outline-variant rounded-lg p-xl shadow-[0_2px_10px_rgba(31,27,21,0.04)] flex flex-col justify-between gap-md h-full">
+              <div>
+                <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm mb-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-muted-blue shrink-0" aria-hidden="true"></span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface whitespace-nowrap">Upcoming</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant whitespace-nowrap">Today</span>
+                </header>
+                <ul class="flex flex-col gap-sm">
+                  <li class="flex items-center justify-between p-sm rounded-md bg-muted-blue/45 border border-outline-variant/50">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Design Review with Studio</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Video Call</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums whitespace-nowrap">09:30 AM</span>
+                  </li>
+                  <li class="flex items-center justify-between p-sm rounded-md bg-sage-green/45 border border-outline-variant/50">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Lunch with Sarah</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">The Botanical Café</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums whitespace-nowrap">12:30 PM</span>
+                  </li>
+                  <li class="flex items-center justify-between p-sm rounded-md bg-soft-peach/50 border border-outline-variant/50">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pilates Reformer Class</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Calm Studio</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums whitespace-nowrap">05:30 PM</span>
+                  </li>
+                </ul>
+              </div>
+              <footer class="pt-sm border-t border-outline-variant flex justify-end">
+                <a href="#daily" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Open Daily Schedule</a>
+              </footer>
+            </article>
+
+            <!-- Widget 3: Goals Progress -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-soft-paper border border-outline-variant rounded-lg p-xl shadow-[0_2px_10px_rgba(31,27,21,0.04)] flex flex-col justify-between gap-md h-full">
+              <div>
+                <header class="flex items-center justify-between border-b border-outline-variant pb-sm mb-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-lavender" aria-hidden="true"></span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Goals Progress</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-lavender text-on-surface px-sm py-xs rounded-full tabular-nums">Q4</span>
+                </header>
+                <div class="flex flex-col gap-md">
+                  <div>
+                    <div class="flex justify-between mb-xs">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Emergency Savings Fund</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">78%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-light-beige rounded-full overflow-hidden">
+                      <div class="h-full bg-sage-green rounded-full w-[78%]"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-xs">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Read 24 Books</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">88%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-light-beige rounded-full overflow-hidden">
+                      <div class="h-full bg-lavender rounded-full w-[88%]"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-xs">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Launch Personal Portfolio</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">62%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-light-beige rounded-full overflow-hidden">
+                      <div class="h-full bg-dusty-pink rounded-full w-[62%]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-sm border-t border-outline-variant flex justify-end">
+                <a href="#goals" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">View All Goals</a>
+              </footer>
+            </article>
+
+            <!-- Widget 4: Habit Completion -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-soft-paper border border-outline-variant rounded-lg p-xl shadow-[0_2px_10px_rgba(31,27,21,0.04)] flex flex-col justify-between gap-md h-full">
+              <div>
+                <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm mb-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sage-green shrink-0" aria-hidden="true"></span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface whitespace-nowrap">Habits</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-sage-green text-on-surface px-sm py-xs rounded-full tabular-nums whitespace-nowrap">12d streak</span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mb-md">Tap to log today&#39;s habits:</p>
+                <div class="grid grid-cols-2 gap-sm">
+                  <button type="button" onclick="toggleHabit(this)" aria-pressed="true" class="flex items-center gap-xs min-h-[44px] px-sm rounded-md bg-sage-green text-on-surface border border-outline-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Hydrate 2L</span>
+                  </button>
+                  <button type="button" onclick="toggleHabit(this)" aria-pressed="true" class="flex items-center gap-xs min-h-[44px] px-sm rounded-md bg-sage-green text-on-surface border border-outline-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Walk 30m</span>
+                  </button>
+                  <button type="button" onclick="toggleHabit(this)" aria-pressed="false" class="flex items-center gap-xs min-h-[44px] px-sm rounded-md bg-warm-ivory text-on-surface-variant border border-outline-variant hover:bg-light-beige transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Read 20m</span>
+                  </button>
+                  <button type="button" onclick="toggleHabit(this)" aria-pressed="false" class="flex items-center gap-xs min-h-[44px] px-sm rounded-md bg-warm-ivory text-on-surface-variant border border-outline-variant hover:bg-light-beige transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Journal</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Widget 5: Monthly Focus -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-soft-paper border border-outline-variant rounded-lg p-xl shadow-[0_2px_10px_rgba(31,27,21,0.04)] flex flex-col justify-between gap-md h-full">
+              <div>
+                <header class="flex items-center justify-between border-b border-outline-variant pb-sm mb-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-soft-peach" aria-hidden="true"></span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Monthly Focus</h3>
+                  </div>
+                  <span data-design-text-token="handwriting-md" class="font-handwriting text-handwriting-md text-primary">December</span>
+                </header>
+                <div class="bg-soft-peach/35 border border-outline-variant/60 rounded-md p-md mb-md">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                    &#34;Close 2026 gently: simplify commitments, finalize 2027 annual goals, and protect quiet screen-free mornings.&#34;
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+                  <span>Monthly Budget Remaining</span>
+                  <span class="font-semibold text-on-surface tabular-nums">$1,240</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Widget 6: Quick Notes -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-soft-paper border border-outline-variant rounded-lg p-xl shadow-[0_2px_10px_rgba(31,27,21,0.04)] flex flex-col justify-between gap-md h-full">
+              <div class="flex flex-col h-full">
+                <header class="flex items-center justify-between border-b border-outline-variant pb-sm mb-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pale-yellow" aria-hidden="true"></span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Quick Notes</h3>
+                  </div>
+                  <span id="notes-status" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Saved just now</span>
+                </header>
+                <label for="quick-notes-area" class="sr-only">Quick Notes</label>
+                <textarea id="quick-notes-area" rows="5" oninput="document.getElementById(&#39;notes-status&#39;).textContent = &#39;Saving...&#39;; clearTimeout(window._noteTimer); window._noteTimer = setTimeout(() =&gt; document.getElementById(&#39;notes-status&#39;).textContent = &#39;Saved just now&#39;, 500);" class="w-full flex-1 bg-warm-ivory/60 border border-outline-variant rounded-md p-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0 resize-none" placeholder="Jot down a thought, reminder, or gratitude...">- Pick up linen notebook refills
+- Gift ideas: ceramic mug for Maya, tea set for Mom
+- 2027 word of the year: Steadiness</textarea>
+              </div>
+            </article>
+
+          </section>
+        </main>
+
+        <!-- Right Pastel Month Index Tabs (iPad/Desktop Stationery Detail) -->
+        <aside aria-label="Month Index Tabs" class="hidden xl:flex flex-col py-xl pr-sm gap-xs shrink-0">
+          <a href="#jan" class="w-10 py-sm rounded-r-md bg-dusty-pink/80 hover:bg-dusty-pink border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">JAN</a>
+          <a href="#feb" class="w-10 py-sm rounded-r-md bg-soft-peach/80 hover:bg-soft-peach border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">FEB</a>
+          <a href="#mar" class="w-10 py-sm rounded-r-md bg-pale-yellow/80 hover:bg-pale-yellow border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">MAR</a>
+          <a href="#apr" class="w-10 py-sm rounded-r-md bg-sage-green/80 hover:bg-sage-green border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">APR</a>
+          <a href="#may" class="w-10 py-sm rounded-r-md bg-muted-blue/80 hover:bg-muted-blue border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">MAY</a>
+          <a href="#jun" class="w-10 py-sm rounded-r-md bg-lavender/80 hover:bg-lavender border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">JUN</a>
+          <a href="#jul" class="w-10 py-sm rounded-r-md bg-dusty-pink/80 hover:bg-dusty-pink border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">JUL</a>
+          <a href="#aug" class="w-10 py-sm rounded-r-md bg-soft-peach/80 hover:bg-soft-peach border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">AUG</a>
+          <a href="#sep" class="w-10 py-sm rounded-r-md bg-pale-yellow/80 hover:bg-pale-yellow border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">SEP</a>
+          <a href="#oct" class="w-10 py-sm rounded-r-md bg-sage-green/80 hover:bg-sage-green border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">OCT</a>
+          <a href="#nov" class="w-10 py-sm rounded-r-md bg-muted-blue/80 hover:bg-muted-blue border border-l-0 border-outline-variant text-center font-label text-label-sm text-on-surface">NOV</a>
+          <a href="#dec" class="w-10 py-sm rounded-r-md bg-primary text-on-primary border border-l-0 border-primary text-center font-label text-label-sm">DEC</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 bg-soft-paper border-t border-outline-variant px-md py-xs flex items-center justify-around z-30">
+    <a href="#home" aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="#daily" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">wb_sunny</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Daily</span>
+    </a>
+    <button type="button" onclick="openQuickAdd()" aria-label="Quick Add" class="flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary shadow-sm">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+    </button>
+    <a href="#todo" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checklist</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">To-Do</span>
+    </a>
+    <a href="#goals" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">track_changes</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Goals</span>
+    </a>
+  </nav>
+
+  <!-- Quick Add Modal -->
+  <div id="quick-add-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quick-add-title" class="fixed inset-0 z-50 bg-on-surface/25 flex items-center justify-center p-lg">
+    <div class="bg-soft-paper border border-outline-variant rounded-xl p-xl w-full max-w-md shadow-[0_12px_32px_rgba(31,27,21,0.10)]">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-md mb-lg">
+        <h2 id="quick-add-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Quick Add</h2>
+        <button type="button" onclick="closeQuickAdd()" aria-label="Close Quick Add" class="w-[44px] h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:bg-light-beige">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="submitQuickAdd(event)" class="flex flex-col gap-md">
+        <div>
+          <label for="qa-type" data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface mb-xs">Entry Type</label>
+          <select id="qa-type" class="w-full bg-warm-ivory border border-outline-variant rounded-md px-md min-h-[44px] text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option value="task">Priority Task</option>
+            <option value="event">Calendar Event</option>
+            <option value="goal">Goal Milestone</option>
+            <option value="habit">Daily Habit</option>
+            <option value="note">Quick Note</option>
+          </select>
+        </div>
+        <div>
+          <label for="qa-title" data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface mb-xs">Title</label>
+          <input id="qa-title" type="text" required placeholder="e.g., Book dentist appointment" class="w-full bg-warm-ivory border border-outline-variant rounded-md px-md min-h-[44px] text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </div>
+        <div class="flex justify-end gap-sm pt-sm">
+          <button type="button" onclick="closeQuickAdd()" class="min-h-[44px] px-lg rounded-full border border-outline-variant text-on-surface hover:bg-light-beige font-label text-label-lg">Cancel</button>
+          <button type="submit" class="min-h-[44px] px-xl rounded-full bg-primary text-on-primary hover:opacity-90 font-label text-label-lg">Add to Planner</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function togglePriority(checkbox) {
+      const labelSpan = checkbox.nextElementSibling;
+      if (checkbox.checked) {
+        labelSpan.classList.add('line-through', 'text-on-surface-variant');
+        labelSpan.classList.remove('text-on-surface');
+      } else {
+        labelSpan.classList.remove('line-through', 'text-on-surface-variant');
+        labelSpan.classList.add('text-on-surface');
+      }
+      const all = document.querySelectorAll('#priorities-list input[type="checkbox"]');
+      const done = Array.from(all).filter(c => c.checked).length;
+      document.getElementById('priority-counter').textContent = done + ' / ' + all.length + ' done';
+    }
+
+    function toggleHabit(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (pressed) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('bg-sage-green', 'text-on-surface');
+        btn.classList.add('bg-warm-ivory', 'text-on-surface-variant');
+        icon.textContent = 'radio_button_unchecked';
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('bg-sage-green', 'text-on-surface');
+        btn.classList.remove('bg-warm-ivory', 'text-on-surface-variant');
+        icon.textContent = 'check_circle';
+      }
+    }
+
+    function openQuickAdd() {
+      document.getElementById('quick-add-modal').hidden = false;
+      document.getElementById('qa-title').focus();
+    }
+
+    function closeQuickAdd() {
+      document.getElementById('quick-add-modal').hidden = true;
+    }
+
+    function submitQuickAdd(e) {
+      e.preventDefault();
+      const title = document.getElementById('qa-title').value.trim();
+      if (!title) return;
+      const list = document.getElementById('priorities-list');
+      const label = document.createElement('label');
+      label.className = 'flex items-center gap-md min-h-[44px] px-sm rounded-sm hover:bg-light-beige/60 cursor-pointer transition-colors duration-state-change';
+      label.innerHTML = '<input type="checkbox" onchange="togglePriority(this)" class="w-5 h-5 rounded-xs border-outline text-primary focus:ring-primary/40 bg-soft-paper"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface"></span>';
+      label.querySelector('span').textContent = title;
+      list.appendChild(label);
+      togglePriority(label.querySelector('input'));
+      document.getElementById('qa-title').value = '';
+      closeQuickAdd();
+    }
+  </script>
+
+
+</body></html>

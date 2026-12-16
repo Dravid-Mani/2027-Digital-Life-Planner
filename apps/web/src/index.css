@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #F8FAFF;
+    --bg-surface: #FFFFFF;
+    --bg-header: rgba(248, 250, 255, 0.94);
+    --bg-elevated: #FFFFFF;
+    --bg-muted: #F1F5F9;
+    --bg-hover: #F8FAFC;
+    --border-subtle: rgba(226, 232, 240, 0.9);
+    --accent-violet: #6D28D9;
+    --accent-sky: #38BDF8;
+    --accent-mint: #34D399;
+    --accent-sunshine: #FBBF24;
+    --accent-coral: #F472B6;
+    --text-main: #172033;
+    --text-secondary: #64748B;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+  }
+
+  .font-serif-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-script-accent {
+    font-family: 'Caveat', cursive;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Aurora Luxe Background Mesh */
+.aurora-canvas {
+  background-color: #F8FAFF;
+  background-image:
+    radial-gradient(at 8% 6%, rgba(109, 40, 217, 0.08) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(56, 189, 248, 0.11) 0px, transparent 45%),
+    radial-gradient(at 80% 88%, rgba(52, 211, 153, 0.09) 0px, transparent 46%),
+    radial-gradient(at 15% 85%, rgba(244, 114, 182, 0.08) 0px, transparent 45%);
+}
+
+/* Dark Aurora Sidebar */
+.aurora-sidebar {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(109, 40, 217, 0.35), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.2), transparent 50%),
+    linear-gradient(180deg, #12172A 0%, #172033 100%);
+}
+
+/* Floating Crisp Surface (no backdrop-filter blur to keep text razor-sharp) */
+.luxe-card {
+  background: var(--bg-surface, #FFFFFF);
+  border: 1px solid var(--border-subtle, rgba(226, 232, 240, 0.9));
+  box-shadow:
+    0 2px 12px -2px rgba(23, 32, 51, 0.05),
+    0 1px 3px rgba(23, 32, 51, 0.03);
+}
+
+/* Crisp Elevation Interactions (no 3D perspective/rotateX that causes subpixel text blur) */
+.card-3d {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-3d:hover {
+  transform: translateY(-2px);
+  border-color: rgba(109, 40, 217, 0.22);
+  box-shadow:
+    0 12px 28px -8px rgba(109, 40, 217, 0.12),
+    0 4px 10px -2px rgba(23, 32, 51, 0.05);
+}
+
+.tile-3d {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.tile-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(109, 40, 217, 0.15);
+}
+
+.tile-3d:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* Dark Theme Support */
+html[data-theme="dark"] {
+  --bg-canvas: #0B1120;
+  --bg-surface: #131C31;
+  --bg-header: rgba(11, 17, 32, 0.95);
+  --bg-elevated: #17213A;
+  --bg-muted: #1E293B;
+  --bg-hover: #1E293B;
+  --text-main: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border-subtle: rgba(51, 65, 85, 0.85);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .aurora-canvas {
+  background-color: #0B1120;
+  background-image:
+    radial-gradient(at 8% 6%, rgba(109, 40, 217, 0.18) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 45%),
+    radial-gradient(at 80% 88%, rgba(52, 211, 153, 0.10) 0px, transparent 46%),
+    radial-gradient(at 15% 85%, rgba(244, 114, 182, 0.10) 0px, transparent 45%);
+}
+
+html[data-theme="dark"] .text-\[\#172033\] {
+  color: #F1F5F9;
+}
+
+html[data-theme="dark"] .text-\[\#64748B\] {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/95,
+html[data-theme="dark"] .bg-white\/80 {
+  background-color: #131C31;
+}
+
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-50\/70,
+html[data-theme="dark"] .bg-slate-50\/80,
+html[data-theme="dark"] .bg-slate-100 {
+  background-color: #1A2540;
+}
+
+html[data-theme="dark"] .hover\:bg-slate-50:hover,
+html[data-theme="dark"] .hover\:bg-slate-100:hover,
+html[data-theme="dark"] .hover\:bg-slate-200:hover {
+  background-color: #233254;
+}
+
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-200\/70,
+html[data-theme="dark"] .border-slate-200\/80,
+html[data-theme="dark"] .border-slate-100 {
+  border-color: rgba(51, 65, 85, 0.85);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-3d,
+  .card-3d:hover,
+  .tile-3d,
+  .tile-3d:hover,
+  .tile-3d:active {
+    transform: none !important;
+    transition: none !important;
+  }
+}
